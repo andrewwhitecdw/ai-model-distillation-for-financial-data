@@ -868,7 +868,7 @@ jobs:
           grep -cn "CI: propagating docker auth to minikube" "$SCRIPT" | xargs -I{} echo "  ✓ kubelet docker auth propagation (Patch 7): {} match(es)"
           grep -cn "CI: loading" "$SCRIPT" | xargs -I{} echo "  ✓ minikube image load: {} match(es)"
           grep -cn -- "--timeout 15m" "$SCRIPT" | xargs -I{} echo "  ✓ helm install --timeout 15m: {} match(es)"
-          grep -cn "CI: flip imagePullPolicy" "$SCRIPT" | xargs -I{} echo "  ✓ volcano imagePullPolicy patch: {} match(es)"
+          grep -cn "CI-PATCH: flip imagePullPolicy" "$SCRIPT" | xargs -I{} echo "  ✓ volcano imagePullPolicy patch: {} match(es)"
 
       # =====================================================================
       # Phase 3.5: Pre-Cleanup — Remove stale containers from prior runs
