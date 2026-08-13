@@ -1269,11 +1269,12 @@ jobs:
           echo "========================================"
           docker compose -f deploy/docker-compose.yaml down -v 2>/dev/null || true
           minikube delete 2>/dev/null || true
-          docker rm -f $(docker ps -aq) 2>/dev/null || true
-          docker network prune -f 2>/dev/null || true
-          docker volume prune -f 2>/dev/null || true
+          docker rm -f minikube minikube-preload-sidecar 2>/dev/null || true
+          minikube_containers=$(docker ps -aq --filter "label=created_by.minikube.sigs.k8s.io=true" 2>/dev/null || true)
+          if [ -n "$minikube_containers" ]; then
+            docker rm -f $minikube_containers 2>/dev/null || true
+          fi
           docker rmi "${QA_TEST_IMAGE}" 2>/dev/null || true
-          docker image prune -f 2>/dev/null || true
           echo "Cleanup completed."
 
   # ===========================================================================
