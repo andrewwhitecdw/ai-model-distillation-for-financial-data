@@ -668,6 +668,7 @@ jobs:
               )
               new_imgpull = (
                   '    # --- ImagePull error check (CI-PATCHED: tolerance) ---\n'
+                  '    # Fix:      Tolerate up to 60 consecutive checks (60 × 10s = 10 min)\n'
                   '    local image_pull_errors\n'
                   '    image_pull_errors=$(echo "$pod_statuses" | grep -E "ImagePullBackOff|ErrImagePull" || true)\n'
                   '    if [[ -n "$image_pull_errors" ]]; then\n'
@@ -693,7 +694,7 @@ jobs:
                   '    # --- End ImagePull check ---'
               )
               content = content.replace(old_imgpull, new_imgpull, 1)
-              patches_applied.append("ImagePull tolerance (30 checks / 5 min)")
+              patches_applied.append("ImagePull tolerance (60 checks / 10 min)")
 
           # ── Patch 3: Fix deprecated kube-rbac-proxy image registry ───
           # NeMo Operator Helm chart v25.10.0 references
