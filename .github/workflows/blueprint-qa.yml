@@ -625,7 +625,7 @@ jobs:
           # Problem:  Large NeMo images (500MB+) can show transient ErrImagePull
           #           while still pulling. K8s retries with backoff; the pod
           #           often succeeds within a few minutes.
-          # Fix:      Tolerate up to 30 consecutive checks (30 × 10s = 5 min)
+          # Fix:      Tolerate up to 60 consecutive checks (60 × 10s = 10 min)
           #           before dying. Reset counter when error clears.
 
           # 2a: Insert counter variable before the while loop
@@ -693,7 +693,7 @@ jobs:
                   '    # --- End ImagePull check ---'
               )
               content = content.replace(old_imgpull, new_imgpull, 1)
-              patches_applied.append("ImagePull tolerance (30 checks / 5 min)")
+              patches_applied.append("ImagePull tolerance (60 checks / 10 min)")
 
           # ── Patch 3: Fix deprecated kube-rbac-proxy image registry ───
           # NeMo Operator Helm chart v25.10.0 references
